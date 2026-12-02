@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AeroSim HD - ATC & Rescue Operations</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <div id="flight-data" class="hud-box">
+      <div class="hud-title">FLIGHT TELEMETRY</div>
+      <div>ACFT: <span id="val-type">F-16 VIPER</span></div>
+      <div>IAS: <span id="val-spd">0</span> KTS</div>
+      <div>ALT: <span id="val-alt">0</span> FT</div>
+      <div>THR: <span id="val-thr">0</span>%</div>
+      <div>G-FORCE: <span id="val-g">1.0</span> G</div>
+      <div>PITCH: <span id="val-pit">0</span>°</div>
+      <div>ROLL: <span id="val-rol">0</span>°</div>
+    </div>
+
+    <!-- ATC Radio Box -->
+    <div id="atc-box" class="hud-box">
+      <div class="hud-title">TOWER FREQ 118.700 MHz</div>
+      <div id="atc-logs"></div>
+      <div class="atc-actions">
+        <button id="btn-atc-takeoff" class="atc-btn">REQ TAKEOFF</button>
+        <button id="btn-atc-landing" class="atc-btn">REQ FULL STOP</button>
+      </div>
+    </div>
+
+    <!-- Emergency Services HUD (Hidden until crash) -->
+    <div id="rescue-hud" class="hud-box hidden">
+      <div class="hud-title alert-text">🚨 ARFF FIRE & RESCUE SQUAD 1</div>
+      <div>TARGET DIST: <span id="val-dist">0</span> M</div>
+      <div>FIRE SUPPRESSION: <span id="val-fire">100</span>%</div>
+      <div class="rescue-hint">DRIVE: [W/A/S/D] or Touch Stick | WATER CANNON: [SPACE] or Spray Button</div>
+      <button id="btn-spray" class="action-btn">DISCHARGE FOAM/WATER</button>
+      <button id="btn-respawn" class="action-btn">RETURN TO RUNWAY</button>
+    </div>
+
+    <!-- Center Crosshair -->
+    <div id="crosshair"></div>
+
+    <!-- Top Right Menus -->
+    <div id="top-right-controls">
+      <div class="select-container">
+        <label for="select-plane">AIRCRAFT:</label>
+        <select id="select-plane" class="hud-select">
+          <option value="f16">F-16 Fighter</option>
+          <option value="c172">Cessna 172 Skyhawk</option>
+          <option value="airliner">Boeing 737 Jetliner</option>
+        </select>
+      </div>
+      <button id="btn-cam" class="hud-btn">CAM [V]</button>
+      <button id="btn-reset" class="hud-btn">RESET [R]</button>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Overlays -->
+  <div id="touch-controls">
+    <!-- Left: Throttle Slider -->
+    <div id="throttle-zone">
+      <div id="throttle-track">
+        <div id="throttle-thumb"></div>
+      </div>
+      <div class="zone-label">THR / BRAKE</div>
+    </div>
+
+    <!-- Right: Virtual Flight Stick (Pitch / Roll / Steering) -->
+    <div id="stick-zone">
+      <div id="stick-base">
+        <div id="stick-knob"></div>
+      </div>
+      <div class="zone-label">CONTROL STICK</div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
